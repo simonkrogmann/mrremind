@@ -16,9 +16,11 @@ With subtype \code{"ExtendedData"} (default), read the WEO 2025 extended data
 files from \code{2025/complete}.
 
 With subtype \code{"Invest_Costs"}, read power generation technology investment
-cost assumptions (capital costs, US$/kW) for the Stated Policies Scenario
-from \code{WEO2025_PG_Assumptions_by_Scenario.xlsb}, replacing the WEO 2016 data
+cost assumptions (capital costs, US$/kW) for the years 2024, 2035 and 2050
+from the Current Policies Scenario of
+\code{WEO2025_PG_Assumptions_by_Scenario.xlsb}, replacing the WEO 2016 data
 previously read by \code{\link[=readIEA_WEO]{readIEA_WEO()}} with subtype \code{"Invest_Costs"}.
+Current Policies is the only scenario reporting costs for 2024.
 In contrast to older vintages, hydropower is taken directly from the IEA
 data, the non-IEA \code{hydro.csv} special case from the \code{IEA_WEO} source folder
 is not used anymore.

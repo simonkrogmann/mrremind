@@ -6,9 +6,11 @@
 #' files from `2025/complete`.
 #'
 #' With subtype `"Invest_Costs"`, read power generation technology investment
-#' cost assumptions (capital costs, US$/kW) for the Stated Policies Scenario
-#' from `WEO2025_PG_Assumptions_by_Scenario.xlsb`, replacing the WEO 2016 data
+#' cost assumptions (capital costs, US$/kW) for the years 2024, 2035 and 2050
+#' from the Current Policies Scenario of
+#' `WEO2025_PG_Assumptions_by_Scenario.xlsb`, replacing the WEO 2016 data
 #' previously read by [readIEA_WEO()] with subtype `"Invest_Costs"`.
+#' Current Policies is the only scenario reporting costs for 2024.
 #' In contrast to older vintages, hydropower is taken directly from the IEA
 #' data, the non-IEA `hydro.csv` special case from the `IEA_WEO` source folder
 #' is not used anymore.
@@ -114,8 +116,9 @@ readIEA_WorldEnergyOutlook <- function(subtype = "ExtendedData") { # nolint
       metric <- header(2)
       year <- suppressWarnings(as.numeric(df[4, ]))
 
-      # columns of the capital costs block of the Stated Policies Scenario
-      cols <- which(!is.na(year) & !is.na(scenario) & scenario == "Stated Policies" &
+      # columns of the capital costs block of the Current Policies Scenario,
+      # the only scenario that reports costs for 2024
+      cols <- which(!is.na(year) & !is.na(scenario) & scenario == "Current Policies" &
                       !is.na(metric) & grepl("^Capital costs", metric))
 
       # technologies and their regions are listed in the first column,
@@ -134,7 +137,7 @@ readIEA_WorldEnergyOutlook <- function(subtype = "ExtendedData") { # nolint
           maintech = maintech,
           tech = tech,
           region = rep(labels[rows], times = length(cols)),
-          Year = rep(as.character(year[cols]), times = length(rows)),
+          Year = rep(as.character(year[cols]), each = length(rows)),
           costs = as.numeric(unlist(df[rows, cols, drop = FALSE])),
           stringsAsFactors = FALSE
         )
