@@ -2,15 +2,17 @@
 % Please edit documentation in R/convertIEA_WorldEnergyOutlook.R
 \name{convertIEA_WorldEnergyOutlook}
 \alias{convertIEA_WorldEnergyOutlook}
-\title{Convert IEA World Energy Outlook Data from 2023}
+\title{Convert IEA World Energy Outlook Data}
 \usage{
-convertIEA_WorldEnergyOutlook(x)
+convertIEA_WorldEnergyOutlook(x, subtype = "ExtendedData")
 }
 \arguments{
 \item{x}{magclass object to be converted}
+
+\item{subtype}{data subtype. Either "ExtendedData" or "Invest_Costs"}
 }
 \description{
-Convert IEA World Energy Outlook Data from 2023
+Convert IEA World Energy Outlook Data
 }
 \author{
 Falk Benke

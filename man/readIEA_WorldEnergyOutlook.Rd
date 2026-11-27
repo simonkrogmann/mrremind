@@ -2,12 +2,26 @@
 % Please edit documentation in R/readIEA_WorldEnergyOutlook.R
 \name{readIEA_WorldEnergyOutlook}
 \alias{readIEA_WorldEnergyOutlook}
-\title{Read in IEA World Energy Outlook Data from 2023}
+\title{Read in IEA World Energy Outlook Data}
 \usage{
-readIEA_WorldEnergyOutlook()
+readIEA_WorldEnergyOutlook(subtype = "ExtendedData")
+}
+\arguments{
+\item{subtype}{data subtype. Either "ExtendedData" or "Invest_Costs"}
 }
 \description{
-Read in IEA World Energy Outlook Data from 2023
+Read in IEA World Energy Outlook data.
+
+With subtype \code{"ExtendedData"} (default), read the WEO 2025 extended data
+files from \code{2025/complete}.
+
+With subtype \code{"Invest_Costs"}, read power generation technology investment
+cost assumptions (capital costs, US$/kW) for the Stated Policies Scenario
+from \code{WEO2025_PG_Assumptions_by_Scenario.xlsb}, replacing the WEO 2016 data
+previously read by \code{\link[=readIEA_WEO]{readIEA_WEO()}} with subtype \code{"Invest_Costs"}.
+In contrast to older vintages, hydropower is taken directly from the IEA
+data, the non-IEA \code{hydro.csv} special case from the \code{IEA_WEO} source folder
+is not used anymore.
 }
 \author{
 Falk Benke
