@@ -82,6 +82,5 @@ importFrom(tidyr,
 )
 importFrom(utils,
   head,
-  read.csv,
   tail
 )
